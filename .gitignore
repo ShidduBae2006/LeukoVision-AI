@@ -1,0 +1,13 @@
+.DS_Store
+Thumbs.db
+node_modules/
+.env
+js/supabase.js
+__pycache__/
+*.pyc
+venv/
+.venv/
+*.pt
+*.pth
+*.zip
+COMPLETE_SOURCE*.md

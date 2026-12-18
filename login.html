@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LeukoVision AI — Login</title><link rel="icon" href="assets/logo/leukovision-logo.svg">
+<link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/auth.css">
+</head>
+<body class="auth-page">
+<main class="auth-shell">
+<section class="auth-left">
+<a class="back" href="index.html" aria-label="Back to landing">←</a><a class="auth-brand" href="index.html"><img src="assets/logo/leukovision-logo.svg" alt="LeukoVision AI"></a>
+<div class="auth-copy"><h1>Early Detection.<br>Better Decisions.<br><span>Stronger Lives.</span></h1><p>AI-powered platform for microscopic blood smear analysis to detect abnormal cells and support faster, smarter review.</p>
+<div class="auth-features"><div class="af"><span class="af-icon">♦</span><div><b>Focused on Blood Cancer Detection</b><small>Specialized analysis for early and accurate insights.</small></div></div><div class="af"><span class="af-icon"><span class="icon shield"></span></span><div><b>Secure &amp; Confidential</b><small>Your data is protected within the platform.</small></div></div><div class="af"><span class="af-icon">⚗</span><div><b>AI You Can Trust</b><small>Model output is presented for human review.</small></div></div></div></div>
+<div class="auth-art" aria-hidden="true"><img src="assets/images/login-art.jpg" alt=""></div></section>
+<section class="auth-right"><div class="auth-card">
+<div class="tabs"><button class="tab active" type="button" data-tab="login">Login</button><button class="tab" type="button" data-tab="signup">Sign Up</button></div>
+<div class="auth-panel active" data-panel="login"><div class="auth-symbol"><span class="drop">✚</span></div><h2>Welcome Back!</h2><p class="auth-sub">Login to continue your analysis journey</p>
+<form id="loginForm" novalidate><div class="field"><span class="label">Email Address</span><div class="input" id="loginEmailWrap"><span class="icon mail"></span><input id="loginEmail" type="email" placeholder="Enter your email" autocomplete="email" required></div><div class="error" id="loginEmailError"></div></div>
+<div class="field"><span class="label">Password</span><div class="input" id="loginPasswordWrap"><span class="icon lock"></span><input id="loginPassword" type="password" placeholder="Enter your password" minlength="6" autocomplete="current-password" required><button class="eye" type="button" data-target="loginPassword" aria-label="Show password"><span class="icon eye"></span></button></div><div class="error" id="loginPasswordError"></div></div>
+<div class="options"><label class="remember"><input id="remember" type="checkbox" checked> Remember me</label><button type="button" class="text-link" id="forgotBtn">Forgot password?</button></div><button class="btn btn-primary submit" type="submit">Login <span class="icon arrow"></span></button></form>
+<div class="or"><span>or continue with</span></div><div class="socials"><button class="social" type="button" data-provider="Google"><span class="google">G</span>Google</button><button class="social" type="button" data-provider="Microsoft"><span class="microsoft"><i></i><i></i><i></i></span>Microsoft</button></div>
+<p class="switch">Don't have an account? <button class="text-link" type="button" data-switch="signup">Sign up</button></p>
+</div>
+<div class="auth-panel" data-panel="signup"><div class="auth-symbol"><span class="drop">✚</span></div><h2>Create Account</h2><p class="auth-sub">Create an account for the analysis workspace</p>
+<form id="signupForm" novalidate><div class="signup-grid"><div class="field"><span class="label">Full Name</span><div class="input" id="signupNameWrap"><input id="signupName" type="text" placeholder="Enter your name" autocomplete="name" required></div><div class="error" id="signupNameError"></div></div><div class="field"><span class="label">Email Address</span><div class="input" id="signupEmailWrap"><input id="signupEmail" type="email" placeholder="Enter your email" autocomplete="email" required></div><div class="error" id="signupEmailError"></div></div><div class="field"><span class="label">Password</span><div class="input" id="signupPasswordWrap"><input id="signupPassword" type="password" placeholder="6+ characters" minlength="6" autocomplete="new-password" required><button class="eye" type="button" data-target="signupPassword" aria-label="Show password"><span class="icon eye"></span></button></div><div class="error" id="signupPasswordError"></div></div><div class="field"><span class="label">Confirm Password</span><div class="input" id="signupConfirmWrap"><input id="signupConfirm" type="password" placeholder="Repeat password" minlength="6" autocomplete="new-password" required><button class="eye" type="button" data-target="signupConfirm" aria-label="Show password"><span class="icon eye"></span></button></div><div class="error" id="signupConfirmError"></div></div><div class="full terms">By continuing, you acknowledge that this is a research interface and not a diagnostic service.</div><div class="full"><button class="btn btn-primary submit" type="submit">Create Account <span class="icon arrow"></span></button></div></div></form>
+<div class="or"><span>or continue with</span></div><div class="socials"><button class="social" type="button" data-provider="Google"><span class="google">G</span>Google</button><button class="social" type="button" data-provider="Microsoft"><span class="microsoft"><i></i><i></i><i></i></span>Microsoft</button></div><p class="switch">Already have an account? <button class="text-link" type="button" data-switch="login">Log in</button></p>
+</div>
+</div></section>
+</main>
+<div class="toast" id="toast"></div>
+<script src="js/common.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+<script src="js/auth.js"></script>
+</body></html>

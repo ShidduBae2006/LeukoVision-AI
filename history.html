@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LeukoVision AI — History & Reports</title>
+<link rel="icon" href="assets/logo/leukovision-logo.svg">
+<link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/dashboard.css"><link rel="stylesheet" href="css/history.css">
+<link rel="stylesheet" href="css/frontend-panels.css"></head>
+<body class="dashboard-page history-page">
+<div class="dash-app">
+<aside class="sidebar" id="sidebar">
+  <a class="side-brand" href="index.html"><img src="assets/logo/leukovision-logo.svg" alt="LeukoVision AI"></a>
+  <nav class="side-list" aria-label="Workspace navigation">
+    <a class="side-link" href="dashboard.html"><span class="sicon">⌂</span>Dashboard</a>
+    <a class="side-link" href="dashboard.html#new-analysis"><span class="sicon">↑</span>New Analysis</a>
+    <a class="side-link" href="dashboard.html#workspace"><span class="sicon">◎</span>Workspace</a>
+    <a class="side-link active" href="history.html#history"><span class="sicon">↺</span>History</a>
+    <a class="side-link active-work" href="history.html#reports"><span class="sicon">▤</span>Reports</a>
+    <button class="side-link" type="button" id="statisticsBtn"><span class="sicon">▥</span>Statistics</button>
+    <button class="side-link" type="button" id="settingsBtn"><span class="sicon">⚙</span>Settings</button>
+    <button class="side-link" type="button" id="helpBtn"><span class="sicon">?</span>Help &amp; Support</button>
+  </nav>
+  <div class="secure"><div class="secure-title"><span class="icon shield"></span>Your data is secure</div><p>Your scans and results are saved to your account.</p></div>
+  <button class="logout" id="logout" type="button">↪ &nbsp;Logout</button>
+</aside>
+<div class="mobile-overlay" id="overlay"></div>
+<main class="main history-main">
+<header class="topbar">
+  <div class="title"><h1>Analysis History &amp; Reports</h1><p>Review previous sample analyses and patient-ready report views</p></div>
+  <div class="top-actions"><button class="notify mobile-only" id="openSide" type="button" aria-label="Open menu"><span class="icon menu"></span></button><a class="back-btn" href="dashboard.html">← Back to Workspace</a><button class="notify" id="notify" type="button" aria-label="Notifications">♧<em>3</em></button>
+    <div class="profile"><button class="profile-btn" id="profileBtn" type="button" aria-expanded="false"><span class="avatar">DV</span><span class="ptext"><b id="profileName">Dr. Arjun Verma</b><small>Hematologist</small></span><span class="icon chevron"></span></button><div class="profile-menu" id="profileMenu"><strong id="menuName">Dr. Arjun Verma</strong><a href="dashboard.html">Workspace</a><button id="profileLogout" type="button">Logout</button></div></div>
+  </div>
+</header>
+<section class="history-shell panel">
+  <div class="history-top" id="history">
+    <div><div class="eyebrow">CLINICAL WORKFLOW</div><h2>Saved analyses</h2><p>Your saved scans, loaded from the secure database.</p></div>
+    <a class="btn btn-primary" href="dashboard.html#workspace">Open Workspace</a>
+  </div>
+  <div class="history-tabs"><button class="history-tab active" data-tab="history" type="button">Analysis History</button><button class="history-tab" data-tab="reports" type="button">Reports</button></div>
+  <section class="history-view active" data-view="history">
+    <div class="filters"><label class="search-wrap"><span class="icon search"></span><input id="search" type="search" placeholder="Search patient ID or sample name" aria-label="Search analyses"></label><select id="statusFilter" aria-label="Filter by status"><option value="all">All statuses</option><option value="Awaiting AI analysis">Awaiting AI analysis</option><option value="Completed">Completed</option><option value="Failed">Failed</option><option value="Report available">Report available</option></select><select id="sortFilter" aria-label="Sort analyses"><option value="recent">Most recent</option><option value="oldest">Oldest</option><option value="abnormal">Highest abnormal %</option></select></div>
+    <div class="history-table-wrap"><table class="history-table"><thead><tr><th>Analysis</th><th>Date</th><th>Status</th><th>Abnormal</th><th>Confidence</th><th></th></tr></thead><tbody id="historyRows"></tbody></table><div class="history-empty hidden" id="historyEmpty"><div class="empty-icon">⌕</div><h3>No analyses found</h3><p>Try another search or filter.</p></div></div>
+  </section>
+  <section class="history-view" data-view="reports">
+    <div class="report-grid" id="reportGrid"></div>
+  </section>
+</section>
+<section class="handoff panel"><div class="handoff-icon">✓</div><div><h3>Patient-ready report</h3><p>The structured report view contains sample information, statistics, cell classification, microscopy visualization and segmentation overlay. Use your browser's Print → Save as PDF to create a portable copy.</p></div><a class="btn btn-soft" href="report.html">Open Current Report</a></section>
+</main></div>
+<div class="modal" id="infoModal"><div class="modal-card"><div class="modal-head"><h2 id="infoTitle">Information</h2><button class="modal-close" id="closeInfo" type="button">×</button></div><div class="modal-body" id="infoBody"></div></div></div>
+<div class="toast" id="toast"></div>
+<script src="js/common.js"></script><script src="js/mock-data.js"></script>
+<script src="js/frontend-panels.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+<script src="js/guard.js"></script>
+<script src="js/analysis.js"></script>
+<script src="js/scan-service.js"></script>
+
+<script src="js/history.js"></script>
+</body></html>

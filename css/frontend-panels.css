@@ -1,0 +1,779 @@
+/*
+ * LeukoVision AI — Frontend Panels
+ *
+ * This file contains only the additional frontend UI introduced for:
+ *   - Statistics
+ *   - Settings
+ *   - Help & Support
+ *   - Profile
+ *   - Notifications
+ *   - Sample information inside the New Analysis dialog
+ *
+ * Existing v7 CSS is intentionally left untouched.
+ */
+
+.lvx-panel-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 520;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 22px;
+  background: rgba(20, 24, 42, 0.46);
+  backdrop-filter: blur(8px);
+}
+
+.lvx-panel-modal.open {
+  display: flex;
+}
+
+.lvx-panel-card {
+  width: min(980px, 100%);
+  max-height: min(88vh, 840px);
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+}
+
+.lvx-panel-card.narrow {
+  width: min(720px, 100%);
+}
+
+.lvx-panel-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.98);
+}
+
+.lvx-panel-heading h2 {
+  margin: 0;
+  color: var(--navy);
+  font-size: 17px;
+  letter-spacing: -0.02em;
+}
+
+.lvx-panel-heading p {
+  margin: 4px 0 0;
+  color: #858c9a;
+  font-size: 9px;
+}
+
+.lvx-close {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  border: 0;
+  border-radius: 9px;
+  background: #f5f3f9;
+  color: #697184;
+  font-size: 20px;
+}
+
+.lvx-close:hover {
+  background: #eee9f7;
+  color: var(--primary);
+}
+
+.lvx-panel-body {
+  overflow: auto;
+  padding: 20px;
+}
+
+.lvx-section-label {
+  margin: 0 0 9px;
+  color: #6d7484;
+  font-size: 8px;
+  font-weight: 850;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.lvx-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.lvx-kpi {
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #ebe8f0;
+  border-radius: 11px;
+  background: #fcfbfe;
+}
+
+.lvx-kpi span {
+  display: block;
+  color: #9298a5;
+  font-size: 7px;
+}
+
+.lvx-kpi strong {
+  display: block;
+  margin-top: 3px;
+  color: #414960;
+  font-size: 16px;
+  letter-spacing: -0.02em;
+}
+
+.lvx-kpi.accent strong {
+  color: var(--primary);
+}
+
+.lvx-kpi.alert strong {
+  color: #c25269;
+}
+
+.lvx-kpi.good strong {
+  color: #4b9a70;
+}
+
+.lvx-chart-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.lvx-card {
+  padding: 15px;
+  border: 1px solid #ebe8f0;
+  border-radius: 13px;
+  background: #ffffff;
+}
+
+.lvx-card-title {
+  margin: 0;
+  color: var(--navy);
+  font-size: 11px;
+}
+
+.lvx-card-subtitle {
+  margin: 3px 0 13px;
+  color: #8a91a0;
+  font-size: 8px;
+}
+
+.lvx-donut-row {
+  display: grid;
+  grid-template-columns: 136px 1fr;
+  align-items: center;
+  gap: 18px;
+}
+
+.lvx-big-donut {
+  position: relative;
+  width: 130px;
+  height: 130px;
+  margin: auto;
+  border-radius: 50%;
+}
+
+.lvx-big-donut::after {
+  content: "1,248\A cells";
+  position: absolute;
+  inset: 30px;
+  display: grid;
+  place-items: center;
+  white-space: pre;
+  text-align: center;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #4b5365;
+  font-size: 10px;
+  font-weight: 850;
+  line-height: 1.25;
+}
+
+.lvx-legend {
+  display: grid;
+  gap: 8px;
+}
+
+.lvx-legend-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 8px;
+  color: #707889;
+}
+
+.lvx-legend-left {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.lvx-legend-left i {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+}
+
+.lvx-legend-row b {
+  color: #41495d;
+  font-size: 8px;
+}
+
+.lvx-bar-list {
+  display: grid;
+  gap: 12px;
+}
+
+.lvx-bar-row {
+  display: grid;
+  gap: 6px;
+}
+
+.lvx-bar-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: #596275;
+  font-size: 8px;
+}
+
+.lvx-bar-top b {
+  color: #40485a;
+}
+
+.lvx-bar-track {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #f0edf5;
+}
+
+.lvx-bar-track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #6d32df, #a55ada);
+}
+
+.lvx-note {
+  margin-top: 13px;
+  padding: 10px 12px;
+  border: 1px solid #e8def7;
+  border-radius: 10px;
+  background: #faf7ff;
+  color: #707789;
+  font-size: 8px;
+  line-height: 1.55;
+}
+
+.lvx-setting-group {
+  padding: 15px 0;
+  border-bottom: 1px solid #eeeaf2;
+}
+
+.lvx-setting-group:first-child {
+  padding-top: 0;
+}
+
+.lvx-setting-group:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.lvx-setting-group h3 {
+  margin: 0;
+  color: #3b4458;
+  font-size: 11px;
+}
+
+.lvx-setting-group p {
+  margin: 3px 0 12px;
+  color: #858c9a;
+  font-size: 8px;
+  line-height: 1.5;
+}
+
+.lvx-setting-list {
+  display: grid;
+  gap: 8px;
+}
+
+.lvx-setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 11px 12px;
+  border: 1px solid #ebe8f0;
+  border-radius: 10px;
+  background: #ffffff;
+}
+
+.lvx-setting-copy {
+  min-width: 0;
+}
+
+.lvx-setting-copy b {
+  display: block;
+  color: #40495d;
+  font-size: 9px;
+}
+
+.lvx-setting-copy span {
+  display: block;
+  margin-top: 2px;
+  color: #8d94a1;
+  font-size: 7px;
+  line-height: 1.45;
+}
+
+.lvx-switch {
+  position: relative;
+  width: 38px;
+  height: 21px;
+  flex: 0 0 auto;
+  border: 0;
+  border-radius: 999px;
+  background: #d8d5df;
+}
+
+.lvx-switch::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(35, 26, 64, 0.15);
+  transition: transform 170ms ease;
+}
+
+.lvx-switch.on {
+  background: var(--primary);
+}
+
+.lvx-switch.on::after {
+  transform: translateX(17px);
+}
+
+.lvx-field-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.lvx-field {
+  display: grid;
+  gap: 5px;
+}
+
+.lvx-field.full {
+  grid-column: 1 / -1;
+}
+
+.lvx-field label {
+  color: #677083;
+  font-size: 8px;
+  font-weight: 750;
+}
+
+.lvx-field input,
+.lvx-field select,
+.lvx-field textarea {
+  width: 100%;
+  min-height: 37px;
+  border: 1px solid #e2dfe9;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #384156;
+  outline: none;
+  padding: 0 10px;
+  font-size: 9px;
+}
+
+.lvx-field textarea {
+  min-height: 76px;
+  resize: vertical;
+  padding: 9px 10px;
+}
+
+.lvx-field input:focus,
+.lvx-field select:focus,
+.lvx-field textarea:focus {
+  border-color: #bfa8e9;
+  box-shadow: 0 0 0 3px rgba(109, 50, 223, 0.10);
+}
+
+.lvx-range-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.lvx-range-wrap input[type="range"] {
+  flex: 1;
+  min-width: 0;
+}
+
+.lvx-range-value {
+  min-width: 42px;
+  color: var(--primary);
+  text-align: right;
+  font-size: 8px;
+  font-weight: 850;
+}
+
+.lvx-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.lvx-actions .btn {
+  min-height: 36px;
+  font-size: 9px;
+}
+
+.lvx-help-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.lvx-help-card {
+  padding: 14px;
+  border: 1px solid #ebe8f0;
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.lvx-help-card .lvx-help-icon {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 8px;
+  border-radius: 9px;
+  background: #f5efff;
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.lvx-help-card h3 {
+  margin: 0;
+  color: #3e475b;
+  font-size: 10px;
+}
+
+.lvx-help-card p {
+  margin: 4px 0 0;
+  color: #838a98;
+  font-size: 8px;
+  line-height: 1.6;
+}
+
+.lvx-faq {
+  margin-top: 12px;
+  border: 1px solid #ebe8f0;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.lvx-faq details + details {
+  border-top: 1px solid #eeeaf2;
+}
+
+.lvx-faq summary {
+  padding: 11px 13px;
+  cursor: pointer;
+  list-style: none;
+  color: #465065;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.lvx-faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.lvx-faq p {
+  margin: 0;
+  padding: 0 13px 12px;
+  color: #7e8695;
+  font-size: 8px;
+  line-height: 1.6;
+}
+
+.lvx-profile-top {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 13px;
+  border: 1px solid #ebe8f0;
+  border-radius: 12px;
+  background: #fbf9fd;
+}
+
+.lvx-avatar-large {
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #6032c7, #8a48e2);
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 900;
+}
+
+.lvx-profile-meta b {
+  display: block;
+  color: #364056;
+  font-size: 13px;
+}
+
+.lvx-profile-meta span {
+  display: block;
+  margin-top: 3px;
+  color: #838b99;
+  font-size: 8px;
+}
+
+.lvx-status-list {
+  display: grid;
+  gap: 7px;
+  margin-top: 13px;
+}
+
+.lvx-status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid #ebe8f0;
+  border-radius: 10px;
+}
+
+.lvx-status-row span {
+  color: #777f8f;
+  font-size: 8px;
+}
+
+.lvx-status-row b {
+  color: #4c9d71;
+  font-size: 8px;
+}
+
+.lvx-notification-list {
+  display: grid;
+  gap: 8px;
+}
+
+.lvx-notification {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: start;
+  padding: 11px 12px;
+  border: 1px solid #ebe8f0;
+  border-radius: 11px;
+  background: #ffffff;
+}
+
+.lvx-notification.unread {
+  border-color: #ddd1f3;
+  background: #fbf8ff;
+}
+
+.lvx-notification-icon {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: #f1e9ff;
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.lvx-notification-copy b {
+  display: block;
+  color: #3b4458;
+  font-size: 9px;
+}
+
+.lvx-notification-copy p {
+  margin: 3px 0 0;
+  color: #858c9a;
+  font-size: 7.5px;
+  line-height: 1.5;
+}
+
+.lvx-notification-action {
+  border: 0;
+  background: transparent;
+  color: #85758f;
+  font-size: 8px;
+  font-weight: 750;
+}
+
+.lvx-notification-action:hover {
+  color: var(--primary);
+}
+
+.lvx-upload-meta {
+  margin-top: 16px;
+  padding-top: 15px;
+  border-top: 1px solid #eeeaf2;
+}
+
+.lvx-upload-meta h4 {
+  margin: 0 0 3px;
+  color: #3c4559;
+  font-size: 11px;
+}
+
+.lvx-upload-meta p {
+  margin: 0 0 11px;
+  color: #858c9a;
+  font-size: 8px;
+}
+
+.lvx-form-error {
+  display: none;
+  margin-top: 9px;
+  padding: 8px 10px;
+  border: 1px solid #f0cbd5;
+  border-radius: 8px;
+  background: #fff4f7;
+  color: #b94b63;
+  font-size: 8px;
+}
+
+.lvx-form-error.show {
+  display: block;
+}
+
+.lvx-swatch-purple { background: #6d32df; }
+.lvx-swatch-blue { background: #5c83de; }
+.lvx-swatch-green { background: #6bb98e; }
+.lvx-swatch-yellow { background: #e7bb48; }
+.lvx-swatch-rose { background: #e66d86; }
+
+.lvx-history-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.lvx-history-summary-card {
+  padding: 10px;
+  border: 1px solid #ebe8f0;
+  border-radius: 10px;
+  background: #fbf9fd;
+}
+
+.lvx-history-summary-card span {
+  display: block;
+  color: #8b92a0;
+  font-size: 7px;
+}
+
+.lvx-history-summary-card b {
+  display: block;
+  margin-top: 2px;
+  color: #444d60;
+  font-size: 12px;
+}
+
+.lvx-empty {
+  padding: 28px 18px;
+  border: 1px dashed #dcd6e7;
+  border-radius: 12px;
+  background: #fcfbfe;
+  text-align: center;
+  color: #858c9a;
+  font-size: 8px;
+}
+
+/*
+ * Demo setting themes.
+ * Default appearance remains unchanged unless the user explicitly selects one.
+ */
+body.lvx-soft-display {
+  --bg: #f5f3fa;
+}
+
+body.lvx-high-contrast {
+  --text: #151a2a;
+  --muted: #4f586b;
+  --border: #cfcad9;
+}
+
+@media (max-width: 850px) {
+  .lvx-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lvx-chart-grid,
+  .lvx-help-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .lvx-donut-row {
+    grid-template-columns: 120px 1fr;
+  }
+
+  .lvx-history-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .lvx-panel-modal {
+    padding: 9px;
+    align-items: stretch;
+  }
+
+  .lvx-panel-card {
+    max-height: 100%;
+    border-radius: 15px;
+  }
+
+  .lvx-panel-head,
+  .lvx-panel-body {
+    padding: 14px;
+  }
+
+  .lvx-field-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .lvx-field.full {
+    grid-column: auto;
+  }
+
+  .lvx-notification {
+    grid-template-columns: 30px minmax(0, 1fr);
+  }
+
+  .lvx-notification-action {
+    grid-column: 2;
+    justify-self: start;
+  }
+}

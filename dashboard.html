@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LeukoVision AI — Analysis Workspace</title><link rel="icon" href="assets/logo/leukovision-logo.svg">
+<link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/dashboard.css">
+<link rel="stylesheet" href="css/frontend-panels.css"></head>
+<body class="dashboard-page">
+<div class="dash-app">
+<aside class="sidebar" id="sidebar">
+  <a class="side-brand" href="index.html"><img src="assets/logo/leukovision-logo.svg" alt="LeukoVision AI"></a>
+  <nav class="side-list" aria-label="Workspace navigation">
+    <a class="side-link active" href="dashboard.html"><span class="sicon">⌂</span>Dashboard</a>
+    <button class="side-link" type="button" data-action="new-analysis"><span class="sicon">↑</span>New Analysis</button>
+    <button class="side-link active-work" type="button" data-action="workspace"><span class="sicon">◎</span>Workspace</button>
+    <a class="side-link" href="history.html#history"><span class="sicon">↺</span>History</a>
+    <a class="side-link" href="history.html#reports"><span class="sicon">▤</span>Reports</a>
+    <button class="side-link" type="button" data-action="statistics"><span class="sicon">▥</span>Statistics</button>
+    <button class="side-link" type="button" data-action="settings"><span class="sicon">⚙</span>Settings</button>
+    <button class="side-link" type="button" data-action="help"><span class="sicon">?</span>Help &amp; Support</button>
+  </nav>
+  <div class="secure"><div class="secure-title"><span class="icon shield"></span>Your data is secure</div><p>Your scans and results are saved to your account.</p></div>
+  <button class="logout" id="logout" type="button">↪ &nbsp;Logout</button>
+</aside>
+<div class="mobile-overlay" id="overlay"></div>
+<main class="main">
+<header class="topbar">
+  <div class="title"><h1>Analysis Workspace</h1><p>Analyze, inspect and review blood smear images with AI</p></div>
+  <div class="top-actions"><button class="notify mobile-only" id="openSide" type="button" aria-label="Open menu"><span class="icon menu"></span></button><a class="back-btn" href="index.html">← Back to Dashboard</a><button class="notify" id="notify" type="button" aria-label="Notifications">♧<em>3</em></button>
+    <div class="profile"><button class="profile-btn" id="profileBtn" type="button" aria-expanded="false"><span class="avatar">DV</span><span class="ptext"><b id="profileName">Dr. Arjun Verma</b><small>Hematologist</small></span><span class="icon chevron"></span></button><div class="profile-menu" id="profileMenu"><strong id="menuName">Dr. Arjun Verma</strong><button type="button" data-action="profile">View profile</button><button id="profileLogout" type="button">Logout</button></div></div>
+  </div>
+</header>
+<section class="steps-bar" id="stepsBar" aria-label="Analysis workflow">
+  <div class="prog done" data-step="1"><span class="prog-num">1</span><span class="prog-text"><b>Upload Image</b><small>Completed</small></span></div>
+  <div class="prog done" data-step="2"><span class="prog-num">2</span><span class="prog-text"><b>Preprocessing</b><small>Completed</small></span></div>
+  <div class="prog done" data-step="3"><span class="prog-num">3</span><span class="prog-text"><b>AI Inference</b><small>Completed</small></span></div>
+  <div class="prog done" data-step="4"><span class="prog-num">4</span><span class="prog-text"><b>Post-processing</b><small>Completed</small></span></div>
+  <div class="prog current" data-step="5"><span class="prog-num">5</span><span class="prog-text"><b>Review &amp; Results</b><small>In Progress</small></span></div>
+</section>
+<section class="content-grid" id="workspace">
+<aside class="panel controls" id="new-analysis">
+  <div class="panel-title">Viewer Controls</div>
+  <button class="tool-btn" id="zoomIn" type="button">⌕&nbsp; Zoom In</button><button class="tool-btn" id="zoomOut" type="button">⌕&nbsp; Zoom Out</button><button class="tool-btn" id="fit" type="button">⛶&nbsp; Fit View</button><button class="tool-btn" id="reset" type="button">↻&nbsp; Reset View</button>
+  <div class="switch-row"><span>Pan Mode</span><button class="switch on" id="panSwitch" type="button" aria-label="Toggle pan mode"></button></div>
+  <div class="switch-row"><span>Brush Size <b id="brushValue">18px</b></span></div><input class="range" id="brush" type="range" min="6" max="32" value="18" aria-label="Brush size">
+  <div class="switch-row"><span>Opacity <b id="opacityValue">55%</b></span></div><input class="range" id="opacity" type="range" min="10" max="100" value="55" aria-label="Overlay opacity">
+  <div class="panel-title tools-gap">Layers</div>
+  <label class="layer"><input type="checkbox" checked id="original">Original Image</label>
+  <label class="layer"><input type="checkbox" checked id="detections">AI Detections</label>
+  <label class="layer"><input type="checkbox" checked id="masks">Cell Masks</label>
+  <label class="layer"><input type="checkbox" checked id="labels">Labels</label>
+  <div class="panel-title tools-gap">View Options</div>
+  <div class="view-modes"><button class="mode active" data-mode="normal" type="button" aria-label="Normal color">☀</button><button class="mode" data-mode="soft" type="button" aria-label="Soft color">☾</button><button class="mode" data-mode="mono" type="button" aria-label="Monochrome">◐</button></div>
+  <div class="panel-title tools-gap">Workspace Tools</div>
+  <div class="view-modes"><button class="mode tool-mode active" data-tool="select" type="button">↖</button><button class="mode tool-mode" data-tool="pan" type="button">✋</button><button class="mode tool-mode" data-tool="brush" type="button">✎</button><button class="mode tool-mode" data-tool="erase" type="button">⌫</button></div>
+  <button class="btn btn-soft new-sample" id="openUpload" type="button"><span class="icon upload"></span>New Sample</button>
+</aside>
+<section class="viewer">
+  <div class="panel">
+    <div class="meta"><span>Patient: <b id="currentPatientName">No sample loaded</b></span><span>|</span><span>ID: <b id="currentPatientId">—</b></span><span>|</span><span>Type: <b id="currentSampleType">Peripheral Blood Smear</b></span><span>|</span><span>Stain: <b id="currentStain">Wright-Giemsa</b></span><span class="mag" id="currentMagnification">40x</span></div>
+    <div class="micro-wrap" id="microWrap" aria-label="Microscopy workspace">
+      <div class="micro-stage" id="microStage">
+        <img id="microImage" class="micro-image" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Upload a blood-smear image to begin analysis">
+        <svg class="overlay-layer detection-layer" id="detectionLayer" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <svg class="overlay-layer mask-layer" id="maskLayer" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <canvas class="mask-canvas" id="maskCanvas" aria-label="Manual mask drawing canvas"></canvas>
+        <svg class="overlay-layer label-layer" id="labelLayer" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+      </div>
+      <div class="micro-stage empty-state hidden" id="emptyState" aria-hidden="true"></div>
+      <div class="mini-map"><img id="miniImage" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="Minimap appears after image upload"><span class="mini-viewport" id="miniViewport"></span></div>
+      <div class="micro-tools"><button type="button" class="active" data-tool="select" title="Select">↖</button><button type="button" data-tool="pan" title="Pan">✋</button><button type="button" data-tool="brush" title="Brush">✎</button><button type="button" data-tool="erase" title="Erase">⌫</button><button type="button" id="clearMask" title="Clear manual mask">◌</button><button type="button" id="deleteMask" title="Clear all manual mask">♜</button></div>
+      <div class="viewer-loader" id="viewerLoader"><div class="loader-card"><div class="loader-title" id="loaderTitle">Processing sample</div><div class="loader-sub" id="loaderSub">Waiting for image upload…</div><div class="loader-bar"><span id="loaderBar"></span></div></div></div>
+      <div class="scale"><span></span><b>10 µm</b></div>
+    </div>
+  </div>
+  <div class="cell-viewport"><div class="cell-head"><h3>Detected Cells <span id="cellCountLabel">(Showing 0 of 0)</span></h3><div class="cell-arrows"><button id="prev" type="button" aria-label="Previous cells">‹</button><button id="next" type="button" aria-label="Next cells">›</button></div></div><div class="cell-row" id="cellRow"></div></div>
+</section>
+<aside class="panel summary">
+  <div class="summary-title">Analysis Summary</div>
+  <div class="abnormal"><div class="abnormal-head"><div class="alert">⚠ Abnormal Cells Detected</div><span class="risk">High</span></div><div class="big" id="abnormalPct">0%</div><div class="confidence" id="summaryConfidence">Confidence Score: 0%</div><div class="bar"><span id="confidenceBar"></span></div></div>
+  <div class="mini-stats"><div class="stat"><span>Total Cells</span><b id="statTotal">0</b></div><div class="stat"><span>WBCs Detected</span><b id="statWbc">0</b></div><div class="stat normal"><span>Normal Cells</span><b id="statNormal">0</b></div><div class="stat bad"><span>Abnormal Cells</span><b id="statAbnormal">0</b></div></div>
+  <div class="chart-box"><div class="summary-title">Cell Type Distribution</div><div class="donut-wrap"><div class="donut" id="donut"></div><div class="legend" id="legend"></div></div></div>
+  <div class="actions-stack"><button class="btn btn-primary details" id="details" type="button">View Detailed Results →</button><button class="report" id="report" type="button">⇩ Generate Report</button></div>
+</aside>
+</section>
+<section class="panel overview"><div class="ov"><span class="ov-icon">◉</span><span><b id="ovTotal">0</b><small>Total Cells Analyzed</small></span></div><div class="ov"><span class="ov-icon">◌</span><span><b id="ovWbc">0</b><small>WBCs Detected</small></span></div><div class="ov"><span class="ov-icon">⚠</span><span><b id="ovAbnormal">0 (0%)</b><small>Abnormal Cells</small></span></div><div class="ov"><span class="ov-icon">✣</span><span><b id="ovConfidence">0%</b><small>AI Confidence</small></span></div><div class="ov"><span class="ov-icon">◷</span><span><b id="ovTime">—</b><small>Avg. Inference Time</small></span></div></section>
+</main></div>
+<input id="fileInput" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+<div class="modal" id="modal"><div class="modal-card"><div class="modal-head"><h2 id="modalTitle">Detailed Results</h2><button class="modal-close" id="closeModal" type="button">×</button></div><div class="modal-body" id="modalBody"></div></div></div>
+<div class="modal" id="uploadModal"><div class="modal-card" style="width:min(520px,100%)"><div class="modal-head"><h2>New Analysis</h2><button class="modal-close" type="button" data-close="uploadModal">×</button></div><div class="modal-body"><div class="upload-zone" id="uploadZone"><div class="upload-big">↑</div><h3>Choose a blood-smear image</h3><p>PNG, JPG or WebP. Upload an image to request real backend analysis. No simulated results will be shown.</p><div class="upload-actions"><button class="btn btn-primary" id="chooseFile" type="button">Choose Image</button><button class="btn btn-outline" id="useDemo" type="button" style="display:none">Sample</button></div></div></div></div></div>
+<div class="modal" id="drawerModal"><div class="drawer-panel"><div class="drawer-head"><h3 id="drawerTitle">History</h3><button class="drawer-close" type="button" data-close="drawerModal">×</button></div><div class="drawer-body" id="drawerBody"></div></div></div>
+<div class="toast" id="toast"></div>
+<script src="js/common.js"></script>
+<script src="js/mock-data.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+<script src="js/guard.js"></script>
+<script src="js/analysis.js"></script>
+<script src="js/scan-service.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/frontend-panels.js"></script>
+
+<script></script>
+</body>
+</html>

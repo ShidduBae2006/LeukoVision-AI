@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LeukoVision AI — Analysis Report</title><link rel="icon" href="assets/logo/leukovision-logo.svg">
+<link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/report.css">
+</head>
+<body class="report-page">
+<header class="report-toolbar"><div class="report-toolbar-inner"><a class="report-brand" href="history.html"><img src="assets/logo/leukovision-logo.svg" alt="LeukoVision AI"></a><div class="toolbar-actions"><a class="btn btn-outline" href="history.html">← History &amp; Reports</a><button class="btn btn-soft" id="downloadHtml" type="button">Download HTML</button><button class="btn btn-primary" id="printReport" type="button">Print / Save PDF</button></div></div></header>
+<main class="report-wrap" id="reportDocument">
+  <section class="report-head card"><div><span class="report-kicker">LEUKOVISION AI · STRUCTURED ANALYSIS REPORT</span><h1>Microscopic Blood Smear Analysis</h1><p class="report-muted">Prepared from the same analysis result dataset displayed in the LeukoVision AI workspace.</p></div><div class="report-badge">AI ANALYSIS</div></section>
+  <section class="card report-meta-card"><div class="section-head"><div><h2>Sample Information</h2><p>Identify the sample and acquisition context.</p></div><span class="status-chip" id="reviewStatus">Ready for review</span></div><div class="meta-grid" id="sampleMeta"></div></section>
+  <section class="card"><div class="section-head"><div><h2>Analysis Summary</h2><p>Core statistics synchronized with the dashboard.</p></div></div><div class="summary-grid" id="summaryGrid"></div></section>
+  <section class="card"><div class="section-head"><div><h2>Microscopy Analysis Plate</h2><p>Microscopic image with classification markers and segmentation overlay.</p></div><span class="mini-note">Visualization</span></div><div class="plate-grid"><article class="plate"><div class="plate-head"><b>Original / Base Image</b><span>Microscopy</span></div><div class="plate-visual"><img id="reportOriginal" src="assets/images/microscopy-base.svg" alt="Microscopy blood smear image"></div></article><article class="plate"><div class="plate-head"><b>AI Review Overlay</b><span>Detection + classification</span></div><div class="plate-visual annotated"><img id="reportAnnotated" src="assets/images/microscopy-base.svg" alt="Microscopy blood smear with classification overlays"><div class="report-detection-layer" id="reportDetectionLayer"></div><div class="report-mask-layer" id="reportMaskLayer"></div><div class="report-label-layer" id="reportLabelLayer"></div></div></article></div><div class="visual-legend"><span><i class="legend-dot green"></i>Normal cell</span><span><i class="legend-dot red"></i>Abnormal classification</span><span><i class="legend-dot purple"></i>Segmentation/mask overlay</span><span><i class="legend-square"></i>Cell label</span></div><div class="visual-note">Backend detections, classifications and SAM2 segmentation polygons are displayed when available. Results are experimental and require expert review.</div></section>
+  <section class="report-two-col"><section class="card"><div class="section-head"><div><h2>Cell-Type Classification</h2><p>Distribution of classified cells in the example result.</p></div></div><div class="dist-table-wrap"><table class="data-table"><thead><tr><th>Cell Type</th><th>Share</th><th>Visual class</th></tr></thead><tbody id="distributionRows"></tbody></table></div></section><section class="card"><div class="section-head"><div><h2>Segmentation Review</h2><p>Representative mask geometry for selected cells.</p></div></div><div class="segmentation-grid" id="segmentationGrid"></div></section></section>
+  <section class="card"><div class="section-head"><div><h2>Detected Cell Details</h2><p>Cell-level classification and confidence values shown in the workspace.</p></div></div><div class="table-scroll"><table class="data-table"><thead><tr><th>#</th><th>Cell Type</th><th>Status</th><th>Confidence</th><th>Review Note</th></tr></thead><tbody id="cellRows"></tbody></table></div></section>
+  <section class="card"><div class="section-head"><div><h2>Technical / Workflow Information</h2><p>Context useful for understanding how this report was produced.</p></div></div><div class="tech-grid" id="techGrid"></div></section>
+  <section class="report-disclaimer"><div class="disc-mark">!</div><div><b>This is an AI-assisted research report, not a clinical diagnosis.</b><p>Results are model outputs for research review. Cell labels are provisional and were learned from whole-image categories, not verified cell-level annotations. Clinical interpretation requires validation by a qualified hematologist.</p></div></section>
+</main>
+<div class="toast" id="toast"></div>
+<script src="js/common.js"></script><script src="js/mock-data.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+<script src="js/guard.js"></script>
+<script src="js/scan-service.js"></script>
+<script src="js/report.js"></script>
+</body></html>
