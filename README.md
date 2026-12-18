@@ -5,6 +5,7 @@ AI-assisted analysis of peripheral blood smear images. LeukoVision AI detects wh
 > **Research prototype. Not a medical device and not for clinical diagnosis.**
 <img width="947" height="438" alt="image" src="https://github.com/user-attachments/assets/53cb27c5-f1d0-4062-8f8a-1b4906892d11" />
 <img width="959" height="439" alt="image" src="https://github.com/user-attachments/assets/794a9c50-321b-4244-aeda-8aafcdbafea2" />
+<img width="947" height="441" alt="image" src="https://github.com/user-attachments/assets/ee751274-ef57-4131-b422-83019fce2513" />
 <img width="947" height="440" alt="image" src="https://github.com/user-attachments/assets/ca0fa744-aa42-4558-bd6e-19cd41b4da4d" />
 
 ## How it works
