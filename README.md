@@ -1,139 +1,127 @@
-# LeukoVision AI — Complete Frontend Prototype v7
+# LeukoVision AI
 
-This is the complete frontend layer for the LeukoVision AI project. It covers the public landing experience, authentication experience, AI analysis workspace, analysis history/reports, detailed results and a patient/doctor handoff-ready structured report view.
+AI-assisted analysis of peripheral blood smear images. LeukoVision AI detects white blood cells (WBCs), outlines each one, and assigns a provisional leukemia-related category, then presents the results in a web workspace with a printable report.
 
-## Screens
+> **Research prototype. Not a medical device and not for clinical diagnosis.**
 
-1. Landing Page — `index.html`
-2. Login / Sign Up — `login.html`
-3. Analysis Workspace — `dashboard.html`
-4. Analysis History + Reports — `history.html`
 
-`report.html` is the printable/exportable report view opened from the workspace or history screen. It is a report document view rather than a separate application module.
 
-## Technology
+## How it works
 
-HTML5, CSS3, JavaScript ES6+, CSS custom properties, SVG and Canvas. No React, Angular, Vue, TypeScript, Tailwind, Bootstrap or UI framework is required.
-
-## Run locally
-
-### Windows
-Double-click `run.bat`.
-
-### macOS / Linux
-Run:
-
-```bash
-./run.sh
+```
+Blood smear image
+      │
+      ▼
+ YOLO11n detector ──► bounding box for each WBC
+      │
+      ▼
+ SAM2 segmenter  ──► pixel-level outline (mask) for each box
+      │
+      ▼
+ ResNet18 classifier ──► ALL / AML / CLL / CML / Normal (per cell crop)
+      │
+      ▼
+ FastAPI /analyze ──► web workspace + printable report
 ```
 
-Or:
+| Stage | Model | Notes |
+|---|---|---|
+| Detection | YOLO11n, fine-tuned | Single class (`WBC`). Pilot set of 20 images (about 99 boxes) annotated in CVAT. |
+| Segmentation | SAM2 (`sam2_b`) | Pretrained, prompted with the YOLO boxes. Not retrained. |
+| Classification | ResNet18, fine-tuned | 224×224 input, ImageNet normalization. |
+
+## Features
+
+- Upload a blood smear image and get detected WBCs with outlines and labels.
+- Per-cell classification with confidence, plus summary statistics.
+- Interactive workspace (zoom, pan, layers, manual markup).
+- Printable / exportable report that includes the analyzed image.
+- Sign-in, scan history and storage through Supabase.
+
+## Tech stack
+
+- **Frontend:** HTML, CSS and vanilla JavaScript (no framework)
+- **Backend:** Python, FastAPI, Ultralytics (YOLO and SAM2), PyTorch / torchvision, OpenCV
+- **Data and auth:** Supabase
+
+## Project structure
+
+```
+ai_backend/     FastAPI inference service (main.py, requirements.txt)
+js/, css/       Frontend scripts and styles
+*.html          Landing, login, dashboard (workspace), history and report pages
+supabase/       Database setup SQL
+assets/         Images and logo
+```
+
+## Setup
+
+### 1. Model files (not included in this repository)
+
+Place the following on your machine and point the backend to them:
+
+- `best.pt` — the fine-tuned YOLO11n WBC detector
+- `sam2_b.pt` — SAM2 base weights
+- `best_resnet18_wbc.pth` — ResNet18 checkpoint containing `model_state_dict` and a `classes` list in this exact order: `["ALL", "AML", "CLL", "CML", "Normal"]`
+
+Set the paths with environment variables (PowerShell example):
+
+```powershell
+$env:LEUKOVISION_YOLO="D:\path\to\best.pt"
+$env:LEUKOVISION_SAM="D:\path\to\sam2_b.pt"
+$env:LEUKOVISION_CLASSIFIER="D:\path\to\best_resnet18_wbc.pth"
+```
+
+Optional detector settings:
+
+| Variable | Default in code | Meaning |
+|---|---|---|
+| `LEUKOVISION_IMAGE_SIZE` | `512` | Inference image size. In our tests, 1024 worked on 1600×1200 smears where 512 returned no detections. |
+| `LEUKOVISION_DET_CONF` | `0.092` | Detector confidence threshold. In our tests, 0.5 removed a duplicate box that lower values kept. |
+
+Set these two to suit your images. Use the same image size the detector was trained with where possible.
+
+### 2. Backend
+
+```bash
+cd ai_backend
+pip install -r requirements.txt
+uvicorn main:app --reload --port 8000
+```
+
+Check `http://127.0.0.1:8000/health`. It should report `"status": "ready"`.
+
+### 3. Supabase
+
+1. Create a Supabase project and run `supabase/setup.sql`.
+2. Copy `js/supabase.example.js` to `js/supabase.js` and fill in your project URL and publishable key. This file is git-ignored.
+
+### 4. Frontend
+
+From the project root:
 
 ```bash
 python -m http.server 5505
 ```
 
-Then open:
+Open `http://127.0.0.1:5505/index.html`. Use port 5505, since the backend's CORS settings allow only that origin by default.
 
-`http://127.0.0.1:5505/index.html`
+## Limitations
 
-## Frontend functionality
+- **Small detector dataset.** The detector was fine-tuned on a 20-image pilot set. Validation results were weak and unstable, and it will not generalize reliably to different stains or imaging conditions yet.
+- **Provisional labels.** The classifier learned from whole-image categories, so each cell inherits its image's label. These are not verified cell-level annotations, and the app labels its output as provisional.
+- **Auto-generated boxes are unverified.** Candidate boxes produced by the detector for annotation have not been manually reviewed.
+- **Speed.** Inference runs on CPU and takes several seconds per image.
+- **No clinical validation.** Results must not be used to diagnose or treat.
 
-### Landing
-- Responsive navigation and mobile menu
-- Smooth section navigation
-- Get Started / Analyze Sample routing to authentication
-- Features, workflow, about, contact and disclaimer sections
-- Image-based medical visual presentation
+## Roadmap
 
-### Authentication
-- Login / Sign Up switching
-- Required-field and email validation
-- Password visibility toggle
-- Remember email
-- Forgot-password demo state
-- Google / Microsoft demo placeholders
-- Demo authentication routing to workspace
-- User name stored in session for the dashboard
-- Responsive authentication artwork and layout
+- Annotate more images, including abnormal and irregular cells, and review auto-generated boxes.
+- Report precision, recall and mAP on a held-out validation set split by slide.
+- Add cell-level labels for the classifier.
+- Filter out large boxes that swallow a more confident detection.
+- Add Grad-CAM explanations.
 
-### Analysis Workspace
-- Responsive dashboard shell and sidebar
-- New sample modal
-- Local image upload and preview
-- Demo analysis pipeline state transitions
-- Workflow indicators
-- Zoom in/out, fit and reset
-- Pan mode
-- Brush / erase manual mask tools with Canvas
-- Independent Original Image / AI Detections / Cell Masks / Labels layers
-- Overlay opacity
-- Normal / soft / monochrome visual modes
-- Mini-map
-- Selectable detected cells and focus behavior
-- Cell-level confidence and status
-- Shared demo statistics
-- Detailed Results tabs: Overview, Cells, Segmentation, Report
-- History / Reports / Statistics / Settings / Help navigation
-- Logout and profile menu
+## Dataset
 
-### History + Reports
-- Search analysis records
-- Status filter
-- Sort by date or abnormal percentage
-- Open individual reports
-- Report cards with preview and metrics
-- Local demo record persistence through localStorage
-
-### Report
-- Sample information
-- Analysis statistics
-- Original microscopy image
-- Annotated microscopy image with detection/classification labels
-- Segmentation/mask visualization
-- Cell-type distribution table
-- Cell-level classification/confidence table
-- Representative segmentation review cards
-- Technical/workflow information
-- Clinical/research disclaimer
-- Print / Save as PDF through the browser print dialog
-- Self-contained HTML download with embedded visual image when possible
-
-## Backend / AI handoff
-
-The frontend uses `js/mock-data.js` only for demonstration analysis data. Replace that source with real application state/API/Supabase records and ONNX Runtime Web model output during integration.
-
-The expected integration points include:
-- authentication/session data
-- uploaded sample metadata
-- stored image location
-- preprocessing status
-- inference status
-- detection coordinates
-- cell classification
-- confidence scores
-- segmentation/mask geometry
-- statistics
-- analysis history
-- report records
-
-The frontend does not claim that real authentication, database storage, model inference or clinical diagnosis is connected.
-
-## Report handoff use case
-
-The structured report is designed so the user can print it or use the browser's **Print → Save as PDF** flow. The report includes the microscopic image, demo detection/classification overlay, segmentation visualization, statistics and cell-level results in one document. Once the backend/AI layer is connected, the same report template can consume the actual stored sample and model output.
-
-
-## Local test patch — demo dashboard data disabled
-
-This patched copy starts with zero statistics, no sample cell cards, no mock distribution, and a blank microscopy canvas. Uploading a real image replaces the blank canvas. Model checkpoints are unchanged. The current tested API response returns `detections: []`, so the UI correctly starts at zero until detector output is validated.
-
-
-## Test build correction
-
-All hardcoded dashboard placeholder values are zeroed, the initial demo microscopy/minimap image is removed, and Use Demo Sample is disabled. This does not fix the model's current empty detections response; it prevents mock values from being mistaken for real analysis.
-
-
-## Empty-state correction
-
-Removed the remaining hard-coded 1,248-cell donut label and replaced the broken minimap placeholder with a valid transparent image. This is a UI-only change; it does not improve or alter model inference.
+Developed with a public HPF blood-smear dataset (ALL, AML, CLL, CML and Normal & Reactive categories). Images are not included in this repository. Check the dataset's license before reusing or redistributing any images.
